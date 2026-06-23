@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Belajar Bahasa — Nusantara Belajar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --sogan:      #5C3317;
+      --sogan-mid:  #7A4828;
+      --sogan-lite: #A0673A;
+      --krem:       #FAF0DC;
+      --krem-mid:   #F2DFB0;
+      --emas:       #C9960C;
+      --emas-lite:  #E8B830;
+      --emas-glow:  #FFD966;
+      --putih:      #FFFDF5;
+      --teks:       #3B1E08;
+    }
+ 
+    html, body {
+      min-height: 100%;
+      background: var(--krem);
+      font-family: 'Nunito', sans-serif;
+      color: var(--teks);
+      overflow-x: hidden;
+    }
+ 
+    .batik-top {
+      width: 100%; height: 10px;
+      background: repeating-linear-gradient(90deg,
+        var(--emas) 0px,var(--emas) 6px,
+        var(--sogan) 6px,var(--sogan) 12px,
+        var(--emas-lite) 12px,var(--emas-lite) 18px,
+        var(--sogan-mid) 18px,var(--sogan-mid) 24px);
+    }
+ 
+    /* TOPBAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px 8px;
+      gap: 10px;
+    }
+    .back-btn {
+      background: none;
+      border: 2px solid var(--emas);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--sogan);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .topbar-info { flex: 1; }
+    .topbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sogan);
+    }
+    .topbar-sub {
+      font-size: 0.65rem;
+      color: var(--sogan-lite);
+      font-weight: 600;
+    }
+    .poin-wrap {
+      background: linear-gradient(135deg, var(--emas), var(--emas-lite));
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sogan);
+      display: flex; align-items: center; gap: 4px;
+    }
+ 
+    /* PETA MINI + LOKASI */
+    .lokasi-banner {
+      margin: 4px 14px 10px;
+      background: linear-gradient(135deg, var(--sogan) 0%, var(--sogan-mid) 100%);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(92,51,23,0.2);
+    }
+    .lokasi-ikon { font-size: 1.8rem; }
+    .lokasi-teks { flex: 1; }
+    .lokasi-nama {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--emas-glow);
+    }
+    .lokasi-asal {
+      font-size: 0.68rem;
+      color: var(--krem-mid);
+      font-weight: 600;
+    }
+    .lokasi-peta {
+      width: 70px;
+      opacity: 0.85;
+    }
+ 
+    /* MASKOT + TIP */
+    .maskot-tip {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 0 14px 10px;
+    }
+    .maskot-kecil {
+      width: 52px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(92,51,23,0.2));
+      animation: float-s 3s ease-in-out infinite;
+    }
+    @keyframes float-s {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+    .tip-bubble {
+      background: var(--putih);
+      border: 2px solid var(--emas);
+      border-radius: 16px 16px 16px 4px;
+      padding: 8px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sogan);
+      line-height: 1.5;
+      box-shadow: 0 3px 12px rgba(92,51,23,0.1);
+    }
+    #tipTeks { display: block; }
+ 
+    /* SECTION LABEL */
+    .section-label {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emas);
+      padding: 4px 16px 10px;
+    }
+ 
+    /* KARTU KOSAKATA */
+    .kosa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+ 
+    .kartu-kosa {
+      background: var(--putih);
+      border: 2px solid var(--krem-mid);
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(92,51,23,0.06);
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+      min-height: 90px;
+      justify-content: center;
+    }
+    .kartu-kosa.terbuka {
+      background: linear-gradient(135deg, var(--sogan) 0%, var(--sogan-mid) 100%);
+      border-color: var(--emas);
+      box-shadow: 0 4px 16px rgba(92,51,23,0.25);
+    }
+    .kartu-kosa:active { transform: scale(0.97); }
+ 
+    .kosa-ikon { font-size: 1.6rem; }
+    .kosa-indonesia {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sogan);
+      text-align: center;
+    }
+    .kartu-kosa.terbuka .kosa-indonesia { color: var(--krem-mid); }
+ 
+    .kosa-daerah {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--emas-glow);
+      text-align: center;
+      display: none;
+    }
+    .kartu-kosa.terbuka .kosa-daerah { display: block; }
+ 
+    .kosa-latin {
+      font-size: 0.6rem;
+      color: var(--krem-mid);
+      font-weight: 600;
+      text-align: center;
+      display: none;
+      font-style: italic;
+    }
+    .kartu-kosa.terbuka .kosa-latin { display: block; }
+ 
+    .kosa-tap {
+      font-size: 0.58rem;
+      color: var(--sogan-lite);
+      font-weight: 600;
+      text-align: center;
+    }
+    .kartu-kosa.terbuka .kosa-tap { display: none; }
+ 
+    .kosa-bintang {
+      position: absolute;
+      top: 6px; right: 8px;
+      font-size: 0.7rem;
+      display: none;
+    }
+    .kartu-kosa.terbuka .kosa-bintang { display: block; }
+ 
+    /* PROGRESS BAR */
+    .progress-wrap {
+      padding: 0 14px 12px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--sogan-lite);
+      margin-bottom: 5px;
+    }
+    .progress-bar {
+      background: var(--krem-mid);
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--emas), var(--emas-lite));
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.5s ease;
+    }
+ 
+    /* KUIS SECTION */
+    .kuis-wrap {
+      margin: 0 14px 14px;
+      background: linear-gradient(135deg, var(--sogan) 0%, var(--sogan-mid) 100%);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(92,51,23,0.2);
+    }
+    .kuis-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emas);
+      margin-bottom: 8px;
+    }
+    .kuis-pertanyaan {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--krem);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .kuis-opsi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kuis-btn {
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,220,100,0.3);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: var(--krem);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      transition: all 0.18s;
+    }
+    .kuis-btn:active { transform: scale(0.96); }
+    .kuis-btn.benar {
+      background: rgba(39,174,96,0.3);
+      border-color: #2ecc71;
+      color: #2ecc71;
+    }
+    .kuis-btn.salah {
+      background: rgba(231,76,60,0.3);
+      border-color: #e74c3c;
+      color: #e74c3c;
+    }
+    .kuis-feedback {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emas-glow);
+      margin-top: 10px;
+      min-height: 22px;
+    }
+    .btn-kuis-next {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--emas), var(--emas-lite));
+      color: var(--sogan);
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      display: none;
+    }
+ 
+    /* CONFETTI */
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 1.5s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+ 
+    .batik-bot {
+      width: 100%; height: 10px;
+      background: repeating-linear-gradient(90deg,
+        var(--sogan-mid) 0px,var(--sogan-mid) 5px,
+        var(--emas) 5px,var(--emas) 10px,
+        var(--sogan) 10px,var(--sogan) 15px,
+        var(--emas-lite) 15px,var(--emas-lite) 20px);
+      margin-top: 8px;
+    }
+    .footer-txt {
+      text-align: center;
+      font-size: 0.6rem;
+      color: var(--sogan-lite);
+      padding: 8px 16px 18px;
+      opacity: 0.6;
+    }
+    .fade-in { animation: fadeIn 0.5s ease both; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+ 
+<div id="confettiContainer" class="confetti-container"></div>
+<div class="batik-top"></div>
+ 
+<div class="topbar fade-in">
+  <a href="pilih-bahasa.html" class="back-btn">←</a>
+  <div class="topbar-info">
+    <div class="topbar-title" id="judulHalaman">🎓 Belajar Bahasa</div>
+    <div class="topbar-sub" id="subJudul">Sedang memuat...</div>
+  </div>
+  <div class="poin-wrap">⭐ <span id="poinTeks">0</span></div>
+</div>
+ 
+<!-- BANNER LOKASI -->
+<div class="lokasi-banner fade-in" id="lokasiWrap">
+  <div class="lokasi-ikon" id="lokasiIkon">🗺️</div>
+  <div class="lokasi-teks">
+    <div class="lokasi-nama" id="lokasiNama">Memuat...</div>
+    <div class="lokasi-asal" id="lokasiAsal">Sedang memuat data bahasa...</div>
+  </div>
+</div>
+ 
+<!-- MASKOT + TIP -->
+<div class="maskot-tip fade-in">
+  <svg class="maskot-kecil" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="45" cy="72" rx="22" ry="26" fill="#8B4513"/>
+    <ellipse cx="45" cy="74" rx="14" ry="18" fill="#C9960C"/>
+    <ellipse cx="45" cy="36" rx="18" ry="16" fill="#8B4513"/>
+    <path d="M 54 36 Q 66 38 64 44 Q 62 48 54 44 Z" fill="#E8B830"/>
+    <circle cx="40" cy="32" r="5" fill="white"/>
+    <circle cx="41" cy="33" r="2.5" fill="#1a1a1a"/>
+    <circle cx="42" cy="31.5" r="1" fill="white"/>
+    <path d="M 37 27 Q 42 25 46 27" stroke="#3B1E08" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 38 22 Q 40 14 42 10 Q 44 15 45 10 Q 47 15 48 10 Q 50 14 52 22" stroke="#C9960C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M 24 62 Q 10 50 8 40 Q 14 42 18 48 Q 16 36 22 34 Q 24 44 22 52 Q 28 44 32 42 Q 28 52 32 60 Z" fill="#6B3A10"/>
+    <path d="M 66 62 Q 80 50 82 40 Q 76 42 72 48 Q 74 36 68 34 Q 66 44 68 52 Q 62 44 58 42 Q 62 52 58 60 Z" fill="#6B3A10"/>
+    <path d="M 36 95 Q 32 108 28 112 Q 38 104 45 98 Q 52 104 62 112 Q 58 108 54 95 Z" fill="#8B4513"/>
+    <line x1="38" y1="96" x2="34" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+    <line x1="52" y1="96" x2="56" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="37" cy="38" rx="4" ry="2.5" fill="rgba(220,80,80,0.35)"/>
+  </svg>
+  <div class="tip-bubble">
+    <span id="tipTeks">Klik kartu untuk melihat artinya! 👀</span>
+  </div>
+</div>
+ 
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>📚 Progres Belajar Hari Ini</span>
+    <span id="progressTeks">0 / 10 kata</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+</div>
+ 
+<div class="section-label" id="sectionLabel">✦ Kosakata ✦</div>
+ 
+<!-- KOSAKATA GRID -->
+<div class="kosa-grid" id="kosaGrid">
+  <!-- diisi oleh JS -->
+</div>
+ 
+<!-- KUIS MINI -->
+<div class="kuis-wrap fade-in" id="kuisWrap" style="display:none;">
+  <div class="kuis-label">🎯 Kuis Cepat</div>
+  <div class="kuis-pertanyaan" id="kuisPertanyaan">Pertanyaan...</div>
+  <div class="kuis-opsi-grid" id="kuisOpsiGrid">
+    <!-- diisi JS -->
+  </div>
+  <div class="kuis-feedback" id="kuisFeedback"></div>
+  <button class="btn-kuis-next" id="btnKuisNext" onclick="kuisBerikutnya()">Lanjut ➔</button>
+</div>
+ 
+<div class="batik-bot"></div>
+<div class="footer-txt">© Nusantara Belajar · Untuk Anak-Anak Indonesia 🇮🇩</div>
+ 
+<script>
+// ═══════════════════════════════════════
+// DATA BAHASA DAERAH
+// ═══════════════════════════════════════
+const dataBahasa = {
+  jawa: {
+    nama: "Bahasa Jawa",
+    asal: "Jawa Tengah & Jawa Timur",
+    ikon: "🏯",
+    tip: "Bahasa Jawa punya tingkatan: Ngoko (akrab) dan Krama (sopan)!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",       daerah:"Halo",       latin:"ha-lo",       arti:"sapaan akrab" },
+      { ikon:"🙏", indonesia:"Terima Kasih",      daerah:"Matur Suwun",latin:"ma-tur su-wun",arti:"ucapan terima kasih" },
+      { ikon:"❓", indonesia:"Apa Kabar?",        daerah:"Pripun kabare?",latin:"pri-pun ka-ba-re",arti:"menanyakan keadaan" },
+      { ikon:"🍚", indonesia:"Makan",             daerah:"Mangan",     latin:"ma-ngan",     arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",               daerah:"Banyu",      latin:"ba-nyu",      arti:"zat cair" },
+      { ikon:"🌳", indonesia:"Pohon",             daerah:"Uwit",       latin:"u-wit",       arti:"tanaman besar" },
+      { ikon:"🏠", indonesia:"Rumah",             daerah:"Omah",       latin:"o-mah",       arti:"tempat tinggal" },
+      { ikon:"📖", indonesia:"Membaca",           daerah:"Maca",       latin:"ma-ca",       arti:"kegiatan membaca" },
+      { ikon:"😄", indonesia:"Senang / Gembira",  daerah:"Seneng",     latin:"se-neng",     arti:"perasaan bahagia" },
+      { ikon:"🌙", indonesia:"Malam",             daerah:"Bengi",      latin:"be-ngi",      arti:"waktu malam hari" },
+    ]
+  },
+  sunda: {
+    nama: "Bahasa Sunda",
+    asal: "Jawa Barat & Banten",
+    ikon: "🌿",
+    tip: "Bahasa Sunda terkenal dengan kata 'Sampurasun' sebagai salam khasnya!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",       daerah:"Sampurasun",  latin:"sam-pu-ra-sun",  arti:"salam khas Sunda" },
+      { ikon:"🙏", indonesia:"Terima Kasih",     daerah:"Hatur Nuhun", latin:"ha-tur nu-hun",   arti:"ucapan terima kasih" },
+      { ikon:"❓", indonesia:"Apa Kabar?",       daerah:"Kumaha Damang?",latin:"ku-ma-ha da-mang",arti:"menanyakan kesehatan" },
+      { ikon:"🍚", indonesia:"Makan",            daerah:"Tuang",       latin:"tu-ang",          arti:"kegiatan makan (sopan)" },
+      { ikon:"💧", indonesia:"Air",              daerah:"Cai",         latin:"ca-i",            arti:"zat cair" },
+      { ikon:"🌳", indonesia:"Pohon",            daerah:"Tangkal",     latin:"tang-kal",        arti:"tanaman besar" },
+      { ikon:"🏠", indonesia:"Rumah",            daerah:"Imah",        latin:"i-mah",           arti:"tempat tinggal" },
+      { ikon:"😄", indonesia:"Bagus / Indah",    daerah:"Kasep",       latin:"ka-sep",          arti:"tampan/cantik" },
+      { ikon:"👶", indonesia:"Anak",             daerah:"Budak",       latin:"bu-dak",          arti:"anak kecil" },
+      { ikon:"🌙", indonesia:"Tidur",            daerah:"Sare",        latin:"sa-re",           arti:"kegiatan tidur" },
+    ]
+  },
+  batak: {
+    nama: "Bahasa Batak",
+    asal: "Sumatera Utara",
+    ikon: "⛵",
+    tip: "Batak punya aksara sendiri namanya Aksara Batak yang sangat unik!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Horas",       latin:"ho-ras",      arti:"salam selamat" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Mauliate",    latin:"mau-li-a-te", arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Mangan",      latin:"ma-ngan",     arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Aek",         latin:"a-ek",        arti:"zat cair" },
+      { ikon:"🌳", indonesia:"Pohon",           daerah:"Hayu",        latin:"ha-yu",       arti:"tanaman besar" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Jabu",        latin:"ja-bu",       arti:"tempat tinggal" },
+      { ikon:"👪", indonesia:"Keluarga",        daerah:"Hula-hula",   latin:"hu-la hu-la", arti:"keluarga/kerabat" },
+      { ikon:"🌅", indonesia:"Pagi",            daerah:"Sogot",       latin:"so-got",      arti:"waktu pagi hari" },
+      { ikon:"😄", indonesia:"Baik / Bagus",    daerah:"Denggan",     latin:"deng-gan",    arti:"keadaan baik" },
+      { ikon:"🎵", indonesia:"Bernyanyi",       daerah:"Mangendehon", latin:"ma-nge-de-hon",arti:"kegiatan bernyanyi" },
+    ]
+  },
+  minang: {
+    nama: "Bahasa Minang",
+    asal: "Sumatera Barat",
+    ikon: "🏠",
+    tip: "Bahasa Minang punya kesamaan dengan Bahasa Melayu karena satu rumpun!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Salamaik",    latin:"sa-la-maik",  arti:"salam selamat" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Tarimo kasih",latin:"ta-ri-mo ka-sih",arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Makan",       latin:"ma-kan",      arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Aia",         latin:"ai-a",        arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Rumah Gadang",latin:"ru-mah ga-dang",arti:"rumah besar adat" },
+      { ikon:"😄", indonesia:"Cantik / Bagus",  daerah:"Elok",        latin:"e-lok",       arti:"cantik/indah" },
+      { ikon:"🎂", indonesia:"Besar",           daerah:"Gadang",      latin:"ga-dang",     arti:"besar/agung" },
+      { ikon:"👶", indonesia:"Anak",            daerah:"Anak",        latin:"a-nak",       arti:"anak kecil" },
+      { ikon:"🌅", indonesia:"Pergi",           daerah:"Pai",         latin:"pa-i",        arti:"kegiatan pergi" },
+      { ikon:"🌙", indonesia:"Malam",           daerah:"Malam",       latin:"ma-lam",      arti:"waktu malam" },
+    ]
+  },
+  betawi: {
+    nama: "Bahasa Betawi",
+    asal: "DKI Jakarta",
+    ikon: "🎭",
+    tip: "Betawi adalah bahasa campuran Melayu, Arab, Belanda & Cina yang sangat seru!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Ehh, Bro!",   latin:"eh bro",      arti:"sapaan gaul Betawi" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Makasih ye",  latin:"ma-ka-sih ye",arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Makan",       latin:"ma-kan",      arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Aer",         latin:"a-er",        arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Rumah",       latin:"ru-mah",      arti:"tempat tinggal" },
+      { ikon:"😄", indonesia:"Teman / Kawan",   daerah:"Ente",        latin:"en-te",       arti:"kamu (sapaan akrab)" },
+      { ikon:"🎉", indonesia:"Aku / Saya",      daerah:"Gue",         latin:"gu-e",        arti:"sebutan diri sendiri" },
+      { ikon:"🌅", indonesia:"Apa kabar?",      daerah:"Kagak apenye?",latin:"ka-gak a-pe-nye",arti:"menanyakan keadaan" },
+      { ikon:"👍", indonesia:"Tidak",           daerah:"Kagak",       latin:"ka-gak",      arti:"menyatakan tidak" },
+      { ikon:"⭐", indonesia:"Sangat",          daerah:"Nian",        latin:"ni-an",       arti:"sangat/sekali" },
+    ]
+  },
+  bali: {
+    nama: "Bahasa Bali",
+    asal: "Pulau Bali",
+    ikon: "🌺",
+    tip: "Bahasa Bali punya tingkatan: Alus (halus), Madia (tengah), dan Kasar!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Om Swastyastu",latin:"om swas-tyas-tu",arti:"salam damai Bali" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Suksma",      latin:"suk-sma",     arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Ngajeng",     latin:"nga-jeng",    arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Yeh",         latin:"yeh",         arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Umah",        latin:"u-mah",       arti:"tempat tinggal" },
+      { ikon:"🙏", indonesia:"Doa / Sembahyang",daerah:"Maturan",     latin:"ma-tu-ran",   arti:"kegiatan berdoa" },
+      { ikon:"🌺", indonesia:"Cantik / Indah",  daerah:"Jegeg",       latin:"je-geg",      arti:"cantik" },
+      { ikon:"😄", indonesia:"Senang",          daerah:"Liang",       latin:"li-ang",      arti:"perasaan senang" },
+      { ikon:"🌙", indonesia:"Malam",           daerah:"Wengi",       latin:"we-ngi",      arti:"waktu malam" },
+      { ikon:"👶", indonesia:"Anak",            daerah:"Pianak",      latin:"pi-a-nak",    arti:"anak kecil" },
+    ]
+  },
+  bugis: {
+    nama: "Bahasa Bugis",
+    asal: "Sulawesi Selatan",
+    ikon: "⚓",
+    tip: "Orang Bugis terkenal sebagai pelaut ulung dan perantau yang berani!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Selamat Datang",  daerah:"Majeppu",     latin:"ma-jep-pu",   arti:"selamat datang" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Mattinulu",   latin:"mat-ti-nu-lu",arti:"berterima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Manre",       latin:"man-re",      arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Oje",         latin:"o-je",        arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Bola",        latin:"bo-la",       arti:"tempat tinggal" },
+      { ikon:"⚓", indonesia:"Laut",            daerah:"Tasi",        latin:"ta-si",       arti:"lautan" },
+      { ikon:"😄", indonesia:"Bagus",           daerah:"Madeceng",    latin:"ma-de-ceng",  arti:"bagus/baik" },
+      { ikon:"👪", indonesia:"Keluarga",        daerah:"Silessureng", latin:"si-les-su-reng",arti:"keluarga besar" },
+      { ikon:"🌅", indonesia:"Pagi",            daerah:"Mabessa",     latin:"ma-bes-sa",   arti:"waktu pagi" },
+      { ikon:"⛵", indonesia:"Perahu",          daerah:"Wangkang",    latin:"wang-kang",   arti:"jenis perahu" },
+    ]
+  },
+  banjar: {
+    nama: "Bahasa Banjar",
+    asal: "Kalimantan Selatan",
+    ikon: "💎",
+    tip: "Bahasa Banjar adalah bahasa dagang penting di Kalimantan dan sekitarnya!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Apa khabar?", latin:"a-pa kha-bar", arti:"sapaan kabar" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Hatur Nuwun", latin:"ha-tur nu-wun",arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Makan",       latin:"ma-kan",       arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Banyu",       latin:"ba-nyu",       arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Rumah",       latin:"ru-mah",       arti:"tempat tinggal" },
+      { ikon:"💎", indonesia:"Berlian",         daerah:"Intan",       latin:"in-tan",       arti:"batu permata" },
+      { ikon:"😄", indonesia:"Baik",            daerah:"Bagus",       latin:"ba-gus",       arti:"keadaan baik" },
+      { ikon:"🌳", indonesia:"Hutan",           daerah:"Utan",        latin:"u-tan",        arti:"hutan lebat" },
+      { ikon:"👶", indonesia:"Anak",            daerah:"Anak",        latin:"a-nak",        arti:"anak kecil" },
+      { ikon:"⭐", indonesia:"Cantik",          daerah:"Bungas",      latin:"bun-gas",      arti:"cantik/rupawan" },
+    ]
+  },
+  aceh: {
+    nama: "Bahasa Aceh",
+    asal: "Provinsi Aceh",
+    ikon: "🕌",
+    tip: "Aceh disebut Serambi Mekah karena kentalnya budaya Islam!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Selamat",         daerah:"Saleum",      latin:"sa-le-um",    arti:"salam hormat" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Tarima kaseh",latin:"ta-ri-ma ka-seh",arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Pajoh",       latin:"pa-joh",      arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Ie",          latin:"i-e",         arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Rumoh",       latin:"ru-moh",      arti:"tempat tinggal" },
+      { ikon:"📖", indonesia:"Belajar",         daerah:"Belajar",     latin:"be-la-jar",   arti:"kegiatan belajar" },
+      { ikon:"😄", indonesia:"Cantik / Bagus",  daerah:"Bek pue",     latin:"bek pu-e",    arti:"jangan kenapa?" },
+      { ikon:"🌅", indonesia:"Pergi",           daerah:"Jak",         latin:"jak",         arti:"kegiatan pergi" },
+      { ikon:"🌙", indonesia:"Tidur",           daerah:"Teudong",     latin:"teu-dong",    arti:"kegiatan tidur" },
+      { ikon:"👪", indonesia:"Ibu",             daerah:"Mak",         latin:"mak",         arti:"ibu/mama" },
+    ]
+  },
+  madura: {
+    nama: "Bahasa Madura",
+    asal: "Pulau Madura & Jawa Timur",
+    ikon: "🐄",
+    tip: "Bahasa Madura terkenal tegas dan lugas, mencerminkan karakter orang Madura!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Salam",       latin:"sa-lam",      arti:"salam" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Salamet",     latin:"sa-la-met",   arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Adha",        latin:"ad-ha",       arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Ae",          latin:"a-e",         arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Omma",        latin:"om-ma",       arti:"tempat tinggal" },
+      { ikon:"🐄", indonesia:"Sapi",            daerah:"Lembu",       latin:"lem-bu",      arti:"hewan sapi" },
+      { ikon:"😄", indonesia:"Bagus",           daerah:"Bagus",       latin:"ba-gus",      arti:"bagus/baik" },
+      { ikon:"👶", indonesia:"Anak",            daerah:"Anak",        latin:"a-nak",       arti:"anak kecil" },
+      { ikon:"🌅", indonesia:"Pagi",            daerah:"Esok",        latin:"e-sok",       arti:"waktu pagi" },
+      { ikon:"⭐", indonesia:"Kuat",            daerah:"Karoman",     latin:"ka-ro-man",   arti:"kuat/gagah" },
+    ]
+  },
+  manado: {
+    nama: "Bahasa Manado",
+    asal: "Sulawesi Utara",
+    ikon: "🐠",
+    tip: "Bahasa Manado/Melayu Manado punya banyak kata serapan dari Belanda!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Halo jo!",    latin:"ha-lo jo",    arti:"hai/helo nih!" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Makase",      latin:"ma-ka-se",    arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Makan",       latin:"ma-kan",      arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Air",         latin:"a-ir",        arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Rumah",       latin:"ru-mah",      arti:"tempat tinggal" },
+      { ikon:"😄", indonesia:"Baik / Oke",      daerah:"Boleh jo",    latin:"bo-leh jo",   arti:"boleh/oke saja" },
+      { ikon:"🐠", indonesia:"Ikan",            daerah:"Ikan",        latin:"i-kan",       arti:"hewan laut" },
+      { ikon:"🎉", indonesia:"Ramai / Seru",    daerah:"Rambe",       latin:"ram-be",      arti:"ramai/asyik" },
+      { ikon:"👍", indonesia:"Tidak apa-apa",   daerah:"Tra ada bae", latin:"tra a-da ba-e",arti:"tidak ada apa-apa" },
+      { ikon:"⭐", indonesia:"Bagus Sekali",    daerah:"Muantap!",    latin:"mu-an-tap",   arti:"mantap/keren" },
+    ]
+  },
+  dayak: {
+    nama: "Bahasa Dayak",
+    asal: "Kalimantan Tengah",
+    ikon: "🦅",
+    tip: "Suku Dayak punya ratusan dialek unik yang tersebar di seluruh Kalimantan!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Selamat Pagi",    daerah:"Salamat Pagi", latin:"sa-la-mat pa-gi",arti:"ucapan pagi" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Salamat",      latin:"sa-la-mat",   arti:"ucapan terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Mangan",       latin:"ma-ngan",     arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air / Sungai",    daerah:"Danum",        latin:"da-num",      arti:"air/sungai" },
+      { ikon:"🌳", indonesia:"Hutan",           daerah:"Lewu Pantai",  latin:"le-wu pan-tai",arti:"tanah/wilayah" },
+      { ikon:"🏠", indonesia:"Rumah Panjang",   daerah:"Betang",       latin:"be-tang",     arti:"rumah adat Dayak" },
+      { ikon:"🦅", indonesia:"Burung Elang",    daerah:"Antang",       latin:"an-tang",     arti:"burung elang" },
+      { ikon:"😄", indonesia:"Bagus / Baik",    daerah:"Bagus",        latin:"ba-gus",      arti:"keadaan baik" },
+      { ikon:"🌅", indonesia:"Matahari",        daerah:"Andau",        latin:"an-dau",      arti:"matahari" },
+      { ikon:"⭐", indonesia:"Kuat",            daerah:"Ganas",        latin:"ga-nas",      arti:"kuat/berani" },
+    ]
+  },
+  lombok: {
+    nama: "Bahasa Sasak",
+    asal: "Pulau Lombok, NTB",
+    ikon: "🌴",
+    tip: "Bahasa Sasak dari Lombok memiliki dialek berbeda di tiap daerahnya!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Sugul",       latin:"su-gul",      arti:"sapaan" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Tampiasih",   latin:"tam-pi-a-sih",arti:"terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Medaran",     latin:"me-da-ran",   arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Aik",         latin:"a-ik",        arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Bale",        latin:"ba-le",       arti:"tempat tinggal" },
+      { ikon:"🌴", indonesia:"Pohon Kelapa",    daerah:"Nyiur",       latin:"nyi-ur",      arti:"pohon kelapa" },
+      { ikon:"😄", indonesia:"Cantik",          daerah:"Besik",       latin:"be-sik",      arti:"cantik/bersih" },
+      { ikon:"👶", indonesia:"Anak",            daerah:"Anak",        latin:"a-nak",       arti:"anak kecil" },
+      { ikon:"🌅", indonesia:"Tidur",           daerah:"Raring",      latin:"ra-ring",     arti:"tidur" },
+      { ikon:"⭐", indonesia:"Bagus",           daerah:"Bagus",       latin:"ba-gus",      arti:"bagus/indah" },
+    ]
+  },
+  ambon: {
+    nama: "Bahasa Ambon",
+    asal: "Maluku & Sekitarnya",
+    ikon: "🎵",
+    tip: "Orang Ambon terkenal sangat suka menyanyi dan musiknya sangat merdu!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Halo / Hai",      daerah:"Halo!",       latin:"ha-lo",       arti:"sapaan akrab" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Danke",       latin:"dan-ke",      arti:"terima kasih (dari Belanda)" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Makan",       latin:"ma-kan",      arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Air",         latin:"a-ir",        arti:"zat cair" },
+      { ikon:"🏠", indonesia:"Rumah",           daerah:"Rumah",       latin:"ru-mah",      arti:"tempat tinggal" },
+      { ikon:"🎵", indonesia:"Menyanyi",        daerah:"Bassambe",    latin:"bas-sam-be",  arti:"bernyanyi bersama" },
+      { ikon:"😄", indonesia:"Teman",           daerah:"Katong",      latin:"ka-tong",     arti:"kita/teman" },
+      { ikon:"🌊", indonesia:"Laut",            daerah:"Lau",         latin:"la-u",        arti:"laut/samudra" },
+      { ikon:"🐚", indonesia:"Ikan",            daerah:"Ikan",        latin:"i-kan",       arti:"hewan laut" },
+      { ikon:"⭐", indonesia:"Indah",           daerah:"Bae-bae",     latin:"ba-e ba-e",   arti:"indah/bagus" },
+    ]
+  },
+  papua: {
+    nama: "Bahasa Papua",
+    asal: "Papua & Papua Barat",
+    ikon: "🦜",
+    tip: "Papua punya lebih dari 250 bahasa daerah! Salah satunya Bahasa Biak!",
+    kosakata: [
+      { ikon:"👋", indonesia:"Selamat",         daerah:"Wor",         latin:"wor",         arti:"salam (Biak)" },
+      { ikon:"🙏", indonesia:"Terima Kasih",    daerah:"Isna",        latin:"is-na",       arti:"terima kasih" },
+      { ikon:"🍚", indonesia:"Makan",           daerah:"Fararur",     latin:"fa-ra-rur",   arti:"kegiatan makan" },
+      { ikon:"💧", indonesia:"Air",             daerah:"Wer",         latin:"wer",         arti:"air" },
+      { ikon:"🌳", indonesia:"Hutan",           daerah:"Rai",         latin:"ra-i",        arti:"hutan/alam" },
+      { ikon:"🦜", indonesia:"Burung",          daerah:"Kenderawasih",latin:"ken-de-ra-wa-sih",arti:"burung cendrawasih" },
+      { ikon:"😄", indonesia:"Bagus",           daerah:"Bae",         latin:"ba-e",        arti:"bagus/baik" },
+      { ikon:"🏔️", indonesia:"Gunung",          daerah:"Doberai",     latin:"do-be-rai",   arti:"wilayah pegunungan" },
+      { ikon:"🌅", indonesia:"Matahari",        daerah:"Manekar",     latin:"ma-ne-kar",   arti:"matahari" },
+      { ikon:"⭐", indonesia:"Kuat",            daerah:"Robena",      latin:"ro-be-na",    arti:"kuat/perkasa" },
+    ]
+  }
+};
+ 
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+const params = new URLSearchParams(window.location.search);
+const kode = params.get('bahasa') || localStorage.getItem('kodeBahasa') || 'jawa';
+localStorage.setItem('kodeBahasa', kode);
+ 
+const data = dataBahasa[kode] || dataBahasa['jawa'];
+ 
+// Update UI header
+document.getElementById('judulHalaman').textContent = '🎓 ' + data.nama;
+document.getElementById('subJudul').textContent = 'Bahasa dari ' + data.asal;
+document.getElementById('lokasiIkon').textContent = data.ikon;
+document.getElementById('lokasiNama').textContent = data.nama;
+document.getElementById('lokasiAsal').textContent = '📍 ' + data.asal;
+document.getElementById('tipTeks').textContent = data.tip;
+document.getElementById('sectionLabel').textContent = '✦ Kosakata ' + data.nama + ' ✦';
+ 
+// Load poin dari localStorage
+let poin = parseInt(localStorage.getItem('poin_' + kode) || '0');
+let kataSelesai = parseInt(localStorage.getItem('selesai_' + kode) || '0');
+document.getElementById('poinTeks').textContent = poin;
+updateProgress();
+ 
+// ═══════════════════════════════════════
+// RENDER KOSAKATA
+// ═══════════════════════════════════════
+const grid = document.getElementById('kosaGrid');
+ 
+data.kosakata.forEach((item, idx) => {
+  const kartu = document.createElement('div');
+  kartu.className = 'kartu-kosa';
+  kartu.dataset.idx = idx;
+  kartu.innerHTML = `
+    <div class="kosa-bintang">✨</div>
+    <div class="kosa-ikon">${item.ikon}</div>
+    <div class="kosa-indonesia">${item.indonesia}</div>
+    <div class="kosa-daerah">${item.daerah}</div>
+    <div class="kosa-latin">[${item.latin}]</div>
+    <div class="kosa-tap">Ketuk untuk terjemahan!</div>
+  `;
+  kartu.style.animationDelay = (idx * 0.05 + 0.1) + 's';
+ 
+  kartu.addEventListener('click', () => {
+    const sudahTerbuka = kartu.classList.contains('terbuka');
+    if (!sudahTerbuka) {
+      kartu.classList.add('terbuka');
+      // tambah poin & selesai
+      poin += 5;
+      kataSelesai = Math.min(kataSelesai + 1, data.kosakata.length);
+      localStorage.setItem('poin_' + kode, poin);
+      localStorage.setItem('selesai_' + kode, kataSelesai);
+      document.getElementById('poinTeks').textContent = poin;
+      updateProgress();
+ 
+      // tip berubah
+      const tips = [
+        `"${item.daerah}" artinya ${item.indonesia}! Keren kan? 🌟`,
+        `Dibaca: "${item.latin}" — coba ucapkan! 🗣️`,
+        `Kamu sudah belajar ${kataSelesai} kata hari ini! 🎉`,
+        `+5 poin! Terus semangat belajar! ⭐`,
+      ];
+      document.getElementById('tipTeks').textContent = tips[Math.floor(Math.random() * tips.length)];
+ 
+      // Setelah 8 kata, tampilkan kuis
+      if (kataSelesai === 8) {
+        setTimeout(() => munculkanKuis(), 500);
+      }
+ 
+      // confetti di 10 kata
+      if (kataSelesai === 10) {
+        buatConfetti();
+        document.getElementById('tipTeks').textContent = '🎊 Hebat! Kamu sudah belajar semua kata hari ini!';
+      }
+    }
+  });
+ 
+  grid.appendChild(kartu);
+});
+ 
+function updateProgress() {
+  const pct = (kataSelesai / data.kosakata.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressTeks').textContent = kataSelesai + ' / ' + data.kosakata.length + ' kata';
+}
+ 
+// ═══════════════════════════════════════
+// KUIS MINI
+// ═══════════════════════════════════════
+const daftarKuis = [];
+let kuisIndex = 0;
+let kuisSelesai = false;
+ 
+// Buat pertanyaan dari kosakata
+data.kosakata.forEach((item, idx) => {
+  const soal = {
+    pertanyaan: `Apa artinya "${item.daerah}" dalam Bahasa Indonesia?`,
+    benar: item.indonesia,
+    opsi: [item.indonesia]
+  };
+  // tambah 3 jawaban salah acak
+  const lain = data.kosakata.filter((_, i) => i !== idx);
+  const acak = lain.sort(() => Math.random() - 0.5).slice(0, 3);
+  acak.forEach(a => soal.opsi.push(a.indonesia));
+  soal.opsi = soal.opsi.sort(() => Math.random() - 0.5);
+  daftarKuis.push(soal);
+});
+ 
+function munculkanKuis() {
+  if (kuisSelesai || kuisIndex >= daftarKuis.length) return;
+  const kuisWrap = document.getElementById('kuisWrap');
+  kuisWrap.style.display = 'block';
+  kuisWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  tampilkanKuis();
+}
+ 
+function tampilkanKuis() {
+  const q = daftarKuis[kuisIndex];
+  document.getElementById('kuisPertanyaan').textContent = q.pertanyaan;
+  document.getElementById('kuisFeedback').textContent = '';
+  document.getElementById('btnKuisNext').style.display = 'none';
+ 
+  const opsiGrid = document.getElementById('kuisOpsiGrid');
+  opsiGrid.innerHTML = '';
+  q.opsi.forEach(op => {
+    const btn = document.createElement('button');
+    btn.className = 'kuis-btn';
+    btn.textContent = op;
+    btn.onclick = () => jawabKuis(op, q.benar, opsiGrid);
+    opsiGrid.appendChild(btn);
+  });
+}
+ 
+function jawabKuis(pilihan, benar, grid) {
+  const btns = grid.querySelectorAll('.kuis-btn');
+  btns.forEach(b => {
+    b.onclick = null;
+    if (b.textContent === benar) b.classList.add('benar');
+    else if (b.textContent === pilihan && pilihan !== benar) b.classList.add('salah');
+  });
+ 
+  if (pilihan === benar) {
+    document.getElementById('kuisFeedback').textContent = '🎉 Benar! Kamu hebat! +10 poin!';
+    poin += 10;
+    localStorage.setItem('poin_' + kode, poin);
+    document.getElementById('poinTeks').textContent = poin;
+    buatConfetti();
+  } else {
+    document.getElementById('kuisFeedback').textContent = `❌ Hampir! Jawabannya: "${benar}"`;
+  }
+  document.getElementById('btnKuisNext').style.display = 'block';
+}
+ 
+function kuisBerikutnya() {
+  kuisIndex++;
+  if (kuisIndex < Math.min(5, daftarKuis.length)) {
+    tampilkanKuis();
+  } else {
+    kuisSelesai = true;
+    document.getElementById('kuisWrap').innerHTML = `
+      <div style="text-align:center;padding:10px;">
+        <div style="font-size:2rem;margin-bottom:8px;">🏆</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--emas-glow);font-weight:700;margin-bottom:6px;">Kuis Selesai!</div>
+        <div style="font-size:0.8rem;color:var(--krem-mid);font-weight:600;">Total poin kamu: ⭐ ${poin}</div>
+        <a href="pilih-bahasa.html" style="display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--emas),var(--emas-lite));color:var(--sogan);font-weight:800;font-size:0.85rem;padding:10px 24px;border-radius:12px;text-decoration:none;">Belajar Bahasa Lain ➔</a>
+      </div>
+    `;
+  }
+}
+ 
+// ═══════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════
+function buatConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const warna = ['#C9960C','#E8B830','#FFD966','#5C3317','#27AE60','#E74C3C','#2980B9'];
+  for (let i = 0; i < 20; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = warna[Math.floor(Math.random() * warna.length)];
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    piece.style.animationDuration = (1 + Math.random()) + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 2000);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Pilih Bahasa — Nusantara Belajar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --sogan:      #5C3317;
+      --sogan-mid:  #7A4828;
+      --sogan-lite: #A0673A;
+      --krem:       #FAF0DC;
+      --krem-mid:   #F2DFB0;
+      --emas:       #C9960C;
+      --emas-lite:  #E8B830;
+      --emas-glow:  #FFD966;
+      --putih:      #FFFDF5;
+      --teks:       #3B1E08;
+    }
+ 
+    html, body {
+      min-height: 100%;
+      background: var(--krem);
+      font-family: 'Nunito', sans-serif;
+      color: var(--teks);
+      overflow-x: hidden;
+    }
+ 
+    .batik-top {
+      width: 100%; height: 10px;
+      background: repeating-linear-gradient(90deg,
+        var(--emas) 0px,var(--emas) 6px,
+        var(--sogan) 6px,var(--sogan) 12px,
+        var(--emas-lite) 12px,var(--emas-lite) 18px,
+        var(--sogan-mid) 18px,var(--sogan-mid) 24px);
+    }
+ 
+    /* TOPBAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px 8px;
+      gap: 10px;
+    }
+    .back-btn {
+      background: none;
+      border: 2px solid var(--emas);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--sogan);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .back-btn:hover { background: var(--krem-mid); }
+    .topbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--sogan);
+    }
+ 
+    /* MASKOT + BUBBLE TANYA */
+    .maskot-tanya {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 4px 16px 12px;
+    }
+    .maskot-kecil {
+      width: 64px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(92,51,23,0.2));
+      animation: float-s 3s ease-in-out infinite;
+    }
+    @keyframes float-s {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+    .bubble-tanya {
+      background: var(--putih);
+      border: 2px solid var(--emas);
+      border-radius: 16px 16px 16px 4px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sogan);
+      line-height: 1.5;
+      box-shadow: 0 3px 12px rgba(92,51,23,0.12);
+      position: relative;
+    }
+    .bubble-tanya .pertanyaan {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--sogan);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .bubble-tanya .sub {
+      font-size: 0.72rem;
+      color: var(--sogan-lite);
+      font-weight: 600;
+    }
+ 
+    /* PROGRESS / LABEL */
+    .section-label {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emas);
+      padding: 0 16px 10px;
+    }
+ 
+    /* GRID BAHASA */
+    .bahasa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 14px 16px;
+    }
+ 
+    .kartu-bahasa {
+      background: var(--putih);
+      border: 2px solid var(--krem-mid);
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 10px rgba(92,51,23,0.08);
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+    .kartu-bahasa::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--emas), var(--emas-lite));
+      border-radius: 16px 16px 0 0;
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+    .kartu-bahasa:active {
+      transform: scale(0.96);
+      box-shadow: 0 1px 5px rgba(92,51,23,0.12);
+      border-color: var(--emas);
+    }
+    .kartu-bahasa:active::before { opacity: 1; }
+ 
+    .kartu-ikon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+    .kartu-nama {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sogan);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .kartu-asal {
+      font-size: 0.62rem;
+      color: var(--sogan-lite);
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .kartu-badge {
+      background: linear-gradient(135deg, var(--emas), var(--emas-lite));
+      color: var(--sogan);
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+ 
+    /* warna strip kiri per pulau */
+    .kartu-bahasa[data-pulau="sumatera"] { border-left: 4px solid #E67E22; }
+    .kartu-bahasa[data-pulau="jawa"]     { border-left: 4px solid #27AE60; }
+    .kartu-bahasa[data-pulau="kali"]     { border-left: 4px solid #2980B9; }
+    .kartu-bahasa[data-pulau="sulawesi"] { border-left: 4px solid #8E44AD; }
+    .kartu-bahasa[data-pulau="nusa"]     { border-left: 4px solid #E74C3C; }
+    .kartu-bahasa[data-pulau="papua"]    { border-left: 4px solid #16A085; }
+ 
+    /* LEGENDA WARNA */
+    .legenda {
+      padding: 4px 14px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--sogan-lite);
+    }
+    .leg-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+ 
+    .batik-bot {
+      width: 100%; height: 10px;
+      background: repeating-linear-gradient(90deg,
+        var(--sogan-mid) 0px,var(--sogan-mid) 5px,
+        var(--emas) 5px,var(--emas) 10px,
+        var(--sogan) 10px,var(--sogan) 15px,
+        var(--emas-lite) 15px,var(--emas-lite) 20px);
+      margin-top: 8px;
+    }
+    .footer-txt {
+      text-align: center;
+      font-size: 0.6rem;
+      color: var(--sogan-lite);
+      padding: 8px 16px 18px;
+      opacity: 0.6;
+    }
+ 
+    /* Animasi masuk kartu */
+    .kartu-bahasa {
+      animation: kartuMasuk 0.4s ease both;
+    }
+    @keyframes kartuMasuk {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kartu-bahasa:nth-child(1)  { animation-delay: 0.05s; }
+    .kartu-bahasa:nth-child(2)  { animation-delay: 0.10s; }
+    .kartu-bahasa:nth-child(3)  { animation-delay: 0.15s; }
+    .kartu-bahasa:nth-child(4)  { animation-delay: 0.20s; }
+    .kartu-bahasa:nth-child(5)  { animation-delay: 0.25s; }
+    .kartu-bahasa:nth-child(6)  { animation-delay: 0.30s; }
+    .kartu-bahasa:nth-child(7)  { animation-delay: 0.35s; }
+    .kartu-bahasa:nth-child(8)  { animation-delay: 0.40s; }
+    .kartu-bahasa:nth-child(9)  { animation-delay: 0.45s; }
+    .kartu-bahasa:nth-child(10) { animation-delay: 0.50s; }
+    .kartu-bahasa:nth-child(11) { animation-delay: 0.55s; }
+    .kartu-bahasa:nth-child(12) { animation-delay: 0.60s; }
+    .kartu-bahasa:nth-child(13) { animation-delay: 0.65s; }
+    .kartu-bahasa:nth-child(14) { animation-delay: 0.70s; }
+    .kartu-bahasa:nth-child(15) { animation-delay: 0.75s; }
+  </style>
+</head>
+<body>
+ 
+<div class="batik-top"></div>
+ 
+<div class="topbar">
+  <a href="index.html" class="back-btn">←</a>
+  <div class="topbar-title">🏝️ Nusantara Belajar</div>
+</div>
+ 
+<!-- MASKOT + PERTANYAAN -->
+<div class="maskot-tanya">
+  <svg class="maskot-kecil" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="45" cy="72" rx="22" ry="26" fill="#8B4513"/>
+    <ellipse cx="45" cy="74" rx="14" ry="18" fill="#C9960C"/>
+    <ellipse cx="45" cy="36" rx="18" ry="16" fill="#8B4513"/>
+    <path d="M 54 36 Q 66 38 64 44 Q 62 48 54 44 Z" fill="#E8B830"/>
+    <circle cx="40" cy="32" r="5" fill="white"/>
+    <circle cx="41" cy="33" r="2.5" fill="#1a1a1a"/>
+    <circle cx="42" cy="31.5" r="1" fill="white"/>
+    <path d="M 37 27 Q 42 25 46 27" stroke="#3B1E08" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 38 22 Q 40 14 42 10 Q 44 15 45 10 Q 47 15 48 10 Q 50 14 52 22" stroke="#C9960C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M 24 62 Q 10 50 8 40 Q 14 42 18 48 Q 16 36 22 34 Q 24 44 22 52 Q 28 44 32 42 Q 28 52 32 60 Z" fill="#6B3A10"/>
+    <path d="M 66 62 Q 80 50 82 40 Q 76 42 72 48 Q 74 36 68 34 Q 66 44 68 52 Q 62 44 58 42 Q 62 52 58 60 Z" fill="#6B3A10"/>
+    <path d="M 36 95 Q 32 108 28 112 Q 38 104 45 98 Q 52 104 62 112 Q 58 108 54 95 Z" fill="#8B4513"/>
+    <line x1="38" y1="96" x2="34" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+    <line x1="52" y1="96" x2="56" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="37" cy="38" rx="4" ry="2.5" fill="rgba(220,80,80,0.35)"/>
+  </svg>
+ 
+  <div class="bubble-tanya">
+    <span class="pertanyaan">Mau belajar bahasa daerah apa hari ini? 🎯</span>
+    <span class="sub">Pilih salah satu dari 15 bahasa di bawah ini!</span>
+  </div>
+</div>
+ 
+<div class="section-label">✦ Pilih Bahasa Daerahmu ✦</div>
+ 
+<!-- GRID 15 BAHASA -->
+<div class="bahasa-grid">
+ 
+  <a href="peta-belajar.html?bahasa=jawa" class="kartu-bahasa" data-pulau="jawa" onclick="simpanPilihan('Jawa')">
+    <div class="kartu-ikon">🏯</div>
+    <div class="kartu-nama">Bahasa Jawa</div>
+    <div class="kartu-asal">Jawa Tengah & Timur</div>
+    <div class="kartu-badge">Populer</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=sunda" class="kartu-bahasa" data-pulau="jawa" onclick="simpanPilihan('Sunda')">
+    <div class="kartu-ikon">🌿</div>
+    <div class="kartu-nama">Bahasa Sunda</div>
+    <div class="kartu-asal">Jawa Barat</div>
+    <div class="kartu-badge">Populer</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=batak" class="kartu-bahasa" data-pulau="sumatera" onclick="simpanPilihan('Batak')">
+    <div class="kartu-ikon">⛵</div>
+    <div class="kartu-nama">Bahasa Batak</div>
+    <div class="kartu-asal">Sumatera Utara</div>
+    <div class="kartu-badge">Unik</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=minang" class="kartu-bahasa" data-pulau="sumatera" onclick="simpanPilihan('Minang')">
+    <div class="kartu-ikon">🏠</div>
+    <div class="kartu-nama">Bahasa Minang</div>
+    <div class="kartu-asal">Sumatera Barat</div>
+    <div class="kartu-badge">Populer</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=betawi" class="kartu-bahasa" data-pulau="jawa" onclick="simpanPilihan('Betawi')">
+    <div class="kartu-ikon">🎭</div>
+    <div class="kartu-nama">Bahasa Betawi</div>
+    <div class="kartu-asal">DKI Jakarta</div>
+    <div class="kartu-badge">Seru</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=bali" class="kartu-bahasa" data-pulau="nusa" onclick="simpanPilihan('Bali')">
+    <div class="kartu-ikon">🌺</div>
+    <div class="kartu-nama">Bahasa Bali</div>
+    <div class="kartu-asal">Bali</div>
+    <div class="kartu-badge">Indah</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=bugis" class="kartu-bahasa" data-pulau="sulawesi" onclick="simpanPilihan('Bugis')">
+    <div class="kartu-ikon">⚓</div>
+    <div class="kartu-nama">Bahasa Bugis</div>
+    <div class="kartu-asal">Sulawesi Selatan</div>
+    <div class="kartu-badge">Keren</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=banjar" class="kartu-bahasa" data-pulau="kali" onclick="simpanPilihan('Banjar')">
+    <div class="kartu-ikon">💎</div>
+    <div class="kartu-nama">Bahasa Banjar</div>
+    <div class="kartu-asal">Kalimantan Selatan</div>
+    <div class="kartu-badge">Unik</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=aceh" class="kartu-bahasa" data-pulau="sumatera" onclick="simpanPilihan('Aceh')">
+    <div class="kartu-ikon">🕌</div>
+    <div class="kartu-nama">Bahasa Aceh</div>
+    <div class="kartu-asal">Aceh</div>
+    <div class="kartu-badge">Kaya</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=madura" class="kartu-bahasa" data-pulau="jawa" onclick="simpanPilihan('Madura')">
+    <div class="kartu-ikon">🐄</div>
+    <div class="kartu-nama">Bahasa Madura</div>
+    <div class="kartu-asal">Madura & Jawa Timur</div>
+    <div class="kartu-badge">Seru</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=manado" class="kartu-bahasa" data-pulau="sulawesi" onclick="simpanPilihan('Manado')">
+    <div class="kartu-ikon">🐠</div>
+    <div class="kartu-nama">Bahasa Manado</div>
+    <div class="kartu-asal">Sulawesi Utara</div>
+    <div class="kartu-badge">Gaul</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=dayak" class="kartu-bahasa" data-pulau="kali" onclick="simpanPilihan('Dayak')">
+    <div class="kartu-ikon">🦅</div>
+    <div class="kartu-nama">Bahasa Dayak</div>
+    <div class="kartu-asal">Kalimantan Tengah</div>
+    <div class="kartu-badge">Langka</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=lombok" class="kartu-bahasa" data-pulau="nusa" onclick="simpanPilihan('Sasak')">
+    <div class="kartu-ikon">🌴</div>
+    <div class="kartu-nama">Bahasa Sasak</div>
+    <div class="kartu-asal">Lombok, NTB</div>
+    <div class="kartu-badge">Eksotis</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=ambon" class="kartu-bahasa" data-pulau="papua" onclick="simpanPilihan('Ambon')">
+    <div class="kartu-ikon">🎵</div>
+    <div class="kartu-nama">Bahasa Ambon</div>
+    <div class="kartu-asal">Maluku</div>
+    <div class="kartu-badge">Merdu</div>
+  </a>
+ 
+  <a href="peta-belajar.html?bahasa=papua" class="kartu-bahasa" data-pulau="papua" onclick="simpanPilihan('Papua')">
+    <div class="kartu-ikon">🦜</div>
+    <div class="kartu-nama">Bahasa Papua</div>
+    <div class="kartu-asal">Papua</div>
+    <div class="kartu-badge">Istimewa</div>
+  </a>
+ 
+</div>
+ 
+<!-- LEGENDA WARNA PULAU -->
+<div class="legenda">
+  <div class="leg-item"><div class="leg-dot" style="background:#E67E22"></div>Sumatera</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#27AE60"></div>Jawa</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#2980B9"></div>Kalimantan</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#8E44AD"></div>Sulawesi</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#E74C3C"></div>Nusa Tenggara</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#16A085"></div>Maluku & Papua</div>
+</div>
+ 
+<div class="batik-bot"></div>
+<div class="footer-txt">© Nusantara Belajar · Untuk Anak-Anak Indonesia 🇮🇩</div>
+ 
+<script>
+  function simpanPilihan(nama) {
+    localStorage.setItem('bahasaDipilih', nama);
+    localStorage.setItem('tanggalBelajar', new Date().toLocaleDateString('id-ID'));
+  }
+</script>
+</body>
+</html>

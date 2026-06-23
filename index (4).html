@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Garu Belajar — Jelajahi Bahasa Daerah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sogan:      #5C3317;
+      --sogan-mid:  #7A4828;
+      --sogan-lite: #A0673A;
+      --krem:       #FAF0DC;
+      --krem-mid:   #F2DFB0;
+      --emas:       #C9960C;
+      --emas-lite:  #E8B830;
+      --emas-glow:  #FFD966;
+      --putih:      #FFFFFF;
+      --teks:       #3B1E08;
+    }
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--krem);
+      font-family: 'Nunito', sans-serif;
+      color: var(--teks);
+      overflow-x: hidden;
+    }
+
+    /* ── PETA: full width, quarter screen height ── */
+    .peta-section {
+      width: 100%;
+      height: 25vh;
+      min-height: 160px;
+      max-height: 220px;
+      position: relative;
+      overflow: hidden;
+      display: block;
+    }
+    .peta-section svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* batik strip bottom of map */
+    .peta-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg,
+        var(--emas) 0,var(--emas) 8px,
+        var(--sogan) 8px,var(--sogan) 16px,
+        var(--emas-lite) 16px,var(--emas-lite) 24px,
+        var(--sogan-mid) 24px,var(--sogan-mid) 32px);
+    }
+
+    /* pulse dots on map */
+    .pulse-dot { animation: pdot 2.2s ease-in-out infinite; }
+    .pulse-dot:nth-child(2){animation-delay:.4s}
+    .pulse-dot:nth-child(3){animation-delay:.8s}
+    .pulse-dot:nth-child(4){animation-delay:1.2s}
+    .pulse-dot:nth-child(5){animation-delay:1.6s}
+    @keyframes pdot {
+      0%,100%{r:3.5;opacity:1}
+      50%{r:6;opacity:.35}
+    }
+
+    /* ── CONTENT BELOW MAP ── */
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0 16px;
+    }
+
+    /* ── MASKOT ROW ── */
+    .maskot-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 0 8px;
+      gap: 8px;
+    }
+
+    /* LEFT: garuda + bubble */
+    .maskot-left {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      flex: 1;
+    }
+    .garuda-svg {
+      width: 72px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(92,51,23,.25));
+      animation: gfloat 3s ease-in-out infinite;
+    }
+    @keyframes gfloat {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-5px)}
+    }
+
+    /* speech bubble: wide horizontal rectangle */
+    .bubble {
+      background: var(--putih);
+      border: 2.5px solid var(--emas);
+      border-radius: 14px;
+      padding: 10px 14px;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(92,51,23,.13);
+      flex: 1;
+    }
+    .bubble::after {
+      content: '';
+      position: absolute;
+      left: -11px;
+      bottom: 18px;
+      width: 0; height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-right: 11px solid var(--emas);
+    }
+    .bubble::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      bottom: 19px;
+      width: 0; height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-right: 9px solid var(--putih);
+      z-index: 1;
+    }
+    .bubble-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sogan);
+      line-height: 1.45;
+    }
+    .bubble-name {
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: var(--emas);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* RIGHT: silent garuda */
+    .garuda-right {
+      width: 62px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(92,51,23,.2));
+      animation: gfloat2 3.4s ease-in-out infinite;
+      transform: scaleX(-1);
+    }
+    @keyframes gfloat2 {
+      0%,100%{transform:scaleX(-1) translateY(0)}
+      50%{transform:scaleX(-1) translateY(-4px)}
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-wrap {
+      padding: 4px 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-mulai {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--putih);
+      color: var(--sogan);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 15px 24px;
+      border-radius: 50px;
+      border: 3px solid var(--emas);
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(201,150,12,.3), inset 0 1px 0 rgba(255,255,255,.8);
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: transform .18s, box-shadow .18s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-mulai::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 55%; height: 100%;
+      background: linear-gradient(90deg,transparent,rgba(201,150,12,.18),transparent);
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer { 0%{left:-100%} 100%{left:210%} }
+    .btn-mulai:active { transform: scale(.97); }
+    .btn-arrow {
+      background: linear-gradient(135deg, var(--emas), var(--emas-lite));
+      color: var(--sogan);
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .tagline {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--sogan-lite);
+      letter-spacing: .08em;
+      text-align: center;
+      opacity: .75;
+    }
+
+    /* ── FOOTER ── */
+    .footer-strip {
+      width: 100%; height: 8px;
+      background: repeating-linear-gradient(90deg,
+        var(--sogan-mid) 0,var(--sogan-mid) 6px,
+        var(--emas) 6px,var(--emas) 12px,
+        var(--sogan) 12px,var(--sogan) 18px,
+        var(--emas-lite) 18px,var(--emas-lite) 24px);
+    }
+    .footer-txt {
+      text-align: center;
+      font-size: .58rem;
+      color: var(--sogan-lite);
+      padding: 8px 16px 14px;
+      opacity: .55;
+    }
+
+    /* fade in */
+    .fi { animation: fi .6s ease both; }
+    .fi2 { animation: fi .6s .2s ease both; }
+    .fi3 { animation: fi .6s .35s ease both; }
+    @keyframes fi { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ PETA INDONESIA ══════════════ -->
+<div class="peta-section">
+  <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="laut" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#0f4c81"/>
+        <stop offset="100%" style="stop-color:#0a3259"/>
+      </linearGradient>
+      <linearGradient id="pula" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#2e7d32"/>
+        <stop offset="100%" style="stop-color:#1b5e20"/>
+      </linearGradient>
+      <linearGradient id="pulaHl" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#388e3c"/>
+        <stop offset="100%" style="stop-color:#2e7d32"/>
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="1.2" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="shadow">
+        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.4)"/>
+      </filter>
+    </defs>
+
+    <!-- Laut -->
+    <rect width="420" height="200" fill="url(#laut)"/>
+    <!-- Ombak -->
+    <path d="M0 180 Q42 174 84 180 Q126 186 168 180 Q210 174 252 180 Q294 186 336 180 Q378 174 420 180 L420 200 L0 200Z" fill="rgba(255,255,255,.04)"/>
+    <path d="M0 190 Q52 185 104 190 Q156 195 208 190 Q260 185 312 190 Q364 195 420 190 L420 200 L0 200Z" fill="rgba(255,255,255,.03)"/>
+
+    <!-- SUMATERA -->
+    <path d="M28 58 Q34 48 44 50 Q56 44 68 52 Q80 46 94 54 Q104 52 112 60 Q118 68 116 80 Q110 92 102 98 Q90 104 80 98 Q68 104 58 96 Q46 100 38 92 Q28 86 26 74 Q24 64 28 58Z"
+          fill="url(#pula)" stroke="#f9a825" stroke-width=".7" filter="url(#shadow)"/>
+    <text x="70" y="78" text-anchor="middle" font-size="7" fill="#ffe082" font-family="Nunito,sans-serif" font-weight="800" opacity=".9">Sumatera</text>
+
+    <!-- JAWA -->
+    <path d="M108 106 Q120 100 140 101 Q160 98 182 101 Q200 99 216 104 Q224 108 222 116 Q216 122 198 124 Q178 126 158 124 Q136 125 118 120 Q108 116 108 106Z"
+          fill="url(#pula)" stroke="#f9a825" stroke-width=".7" filter="url(#shadow)"/>
+    <text x="164" y="115" text-anchor="middle" font-size="6.5" fill="#ffe082" font-family="Nunito,sans-serif" font-weight="800" opacity=".9">Jawa</text>
+
+    <!-- KALIMANTAN -->
+    <path d="M136 42 Q148 34 166 36 Q184 32 200 38 Q212 36 220 46 Q228 56 226 70 Q222 82 212 88 Q198 94 182 90 Q166 94 152 88 Q140 92 134 80 Q126 70 128 56 Q130 46 136 42Z"
+          fill="url(#pula)" stroke="#f9a825" stroke-width=".7" filter="url(#shadow)"/>
+    <text x="177" y="66" text-anchor="middle" font-size="7" fill="#ffe082" font-family="Nunito,sans-serif" font-weight="800" opacity=".9">Kalimantan</text>
+
+    <!-- SULAWESI -->
+    <path d="M234 38 Q240 32 248 36 Q254 42 252 52 Q256 56 262 50 Q270 44 276 50 Q280 58 274 66 Q266 74 256 70 Q250 78 248 86 Q242 92 234 88 Q226 82 226 72 Q222 62 224 50 Q226 42 234 38Z"
+          fill="url(#pula)" stroke="#f9a825" stroke-width=".7" filter="url(#shadow)"/>
+    <text x="253" y="62" text-anchor="middle" font-size="6" fill="#ffe082" font-family="Nunito,sans-serif" font-weight="800" opacity=".9">Sulawesi</text>
+
+    <!-- PAPUA -->
+    <path d="M306 48 Q320 40 338 44 Q354 40 366 50 Q374 58 372 72 Q366 84 352 90 Q336 96 320 90 Q304 94 296 82 Q288 72 292 58 Q296 50 306 48Z"
+          fill="url(#pula)" stroke="#f9a825" stroke-width=".7" filter="url(#shadow)"/>
+    <text x="332" y="70" text-anchor="middle" font-size="7" fill="#ffe082" font-family="Nunito,sans-serif" font-weight="800" opacity=".9">Papua</text>
+
+    <!-- Bali -->
+    <ellipse cx="228" cy="116" rx="9" ry="6" fill="url(#pulaHl)" stroke="#f9a825" stroke-width=".6"/>
+    <text x="228" y="130" text-anchor="middle" font-size="5" fill="#ffe082" font-family="Nunito,sans-serif" font-weight="700">Bali</text>
+
+    <!-- NTT/NTB -->
+    <ellipse cx="248" cy="118" rx="8" ry="5" fill="url(#pulaHl)" stroke="#f9a825" stroke-width=".6"/>
+    <ellipse cx="264" cy="120" rx="7" ry="4.5" fill="url(#pulaHl)" stroke="#f9a825" stroke-width=".6"/>
+
+    <!-- Maluku -->
+    <ellipse cx="286" cy="74" rx="5" ry="4" fill="url(#pulaHl)" stroke="#f9a825" stroke-width=".5"/>
+    <ellipse cx="296" cy="86" rx="4" ry="3" fill="url(#pulaHl)" stroke="#f9a825" stroke-width=".5"/>
+
+    <!-- PULSE DOTS -->
+    <circle class="pulse-dot" cx="70" cy="65" r="3.5" fill="#FFD966" filter="url(#glow)"/>
+    <circle class="pulse-dot" cx="164" cy="110" r="3.5" fill="#FFD966" filter="url(#glow)"/>
+    <circle class="pulse-dot" cx="177" cy="58" r="3.5" fill="#FFD966" filter="url(#glow)"/>
+    <circle class="pulse-dot" cx="253" cy="56" r="3.5" fill="#FFD966" filter="url(#glow)"/>
+    <circle class="pulse-dot" cx="332" cy="62" r="3.5" fill="#FFD966" filter="url(#glow)"/>
+
+    <!-- Watermark -->
+    <text x="210" y="162" text-anchor="middle" font-size="6" fill="rgba(255,220,80,.3)" font-family="Nunito,sans-serif" letter-spacing="4">KEPULAUAN NUSANTARA</text>
+  </svg>
+</div>
+
+<!-- ══════════════ CONTENT ══════════════ -->
+<div class="content">
+
+  <!-- MASKOT ROW -->
+  <div class="maskot-row fi">
+
+    <!-- LEFT: Garuda + bubble -->
+    <div class="maskot-left">
+      <!-- Garuda SVG Kartun -->
+      <svg class="garuda-svg" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="72" rx="22" ry="26" fill="#8B4513"/>
+        <ellipse cx="45" cy="74" rx="14" ry="18" fill="#C9960C"/>
+        <ellipse cx="45" cy="36" rx="18" ry="16" fill="#8B4513"/>
+        <path d="M54 36 Q66 38 64 44 Q62 48 54 44Z" fill="#E8B830"/>
+        <circle cx="40" cy="32" r="5" fill="white"/>
+        <circle cx="41" cy="33" r="2.5" fill="#1a1a1a"/>
+        <circle cx="42" cy="31.5" r="1" fill="white"/>
+        <path d="M37 27 Q42 25 46 27" stroke="#3B1E08" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M38 22 Q40 14 42 10 Q44 15 45 10 Q47 15 48 10 Q50 14 52 22" stroke="#C9960C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M24 62 Q10 50 8 40 Q14 42 18 48 Q16 36 22 34 Q24 44 22 52 Q28 44 32 42 Q28 52 32 60Z" fill="#6B3A10"/>
+        <path d="M66 62 Q80 50 82 40 Q76 42 72 48 Q74 36 68 34 Q66 44 68 52 Q62 44 58 42 Q62 52 58 60Z" fill="#6B3A10"/>
+        <path d="M36 95 Q32 108 28 112 Q38 104 45 98 Q52 104 62 112 Q58 108 54 95Z" fill="#8B4513"/>
+        <line x1="38" y1="96" x2="34" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+        <line x1="52" y1="96" x2="56" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+        <line x1="34" y1="108" x2="28" y2="111" stroke="#E8B830" stroke-width="2" stroke-linecap="round"/>
+        <line x1="34" y1="108" x2="35" y2="112" stroke="#E8B830" stroke-width="2" stroke-linecap="round"/>
+        <line x1="56" y1="108" x2="62" y2="111" stroke="#E8B830" stroke-width="2" stroke-linecap="round"/>
+        <line x1="56" y1="108" x2="55" y2="112" stroke="#E8B830" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="37" cy="38" rx="4" ry="2.5" fill="rgba(220,80,80,.35)"/>
+      </svg>
+
+      <!-- Speech Bubble horizontal -->
+      <div class="bubble">
+        <div class="bubble-name">Garu says</div>
+        <div class="bubble-text">Halo teman-teman! Yuk, petualang keliling Indonesia lewat bahasa daerah! 🗺️</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: silent garuda -->
+    <svg class="garuda-right" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="72" rx="22" ry="26" fill="#8B4513"/>
+      <ellipse cx="45" cy="74" rx="14" ry="18" fill="#C9960C"/>
+      <ellipse cx="45" cy="36" rx="18" ry="16" fill="#8B4513"/>
+      <path d="M54 36 Q66 38 64 44 Q62 48 54 44Z" fill="#E8B830"/>
+      <circle cx="40" cy="32" r="5" fill="white"/>
+      <circle cx="41" cy="33" r="2.5" fill="#1a1a1a"/>
+      <circle cx="42" cy="31.5" r="1" fill="white"/>
+      <path d="M37 27 Q42 25 46 27" stroke="#3B1E08" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M38 22 Q40 14 42 10 Q44 15 45 10 Q47 15 48 10 Q50 14 52 22" stroke="#C9960C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M24 62 Q10 50 8 40 Q14 42 18 48 Q16 36 22 34 Q24 44 22 52 Q28 44 32 42 Q28 52 32 60Z" fill="#6B3A10"/>
+      <path d="M66 62 Q80 50 82 40 Q76 42 72 48 Q74 36 68 34 Q66 44 68 52 Q62 44 58 42 Q62 52 58 60Z" fill="#6B3A10"/>
+      <path d="M36 95 Q32 108 28 112 Q38 104 45 98 Q52 104 62 112 Q58 108 54 95Z" fill="#8B4513"/>
+      <line x1="38" y1="96" x2="34" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+      <line x1="52" y1="96" x2="56" y2="108" stroke="#E8B830" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="37" cy="38" rx="4" ry="2.5" fill="rgba(220,80,80,.35)"/>
+    </svg>
+
+  </div><!-- /maskot-row -->
+
+  <!-- CTA BUTTON -->
+  <div class="cta-wrap fi2">
+    <a href="pilih-bahasa.html" class="btn-mulai">
+      Mulai Petualangan
+      <div class="btn-arrow">→</div>
+    </a>
+    <div class="tagline">✦ 15 Bahasa Daerah Menanti ✦</div>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer-strip fi3"></div>
+<div class="footer-txt fi3">© Garu Belajar · Untuk Anak-Anak Indonesia 🇮🇩</div>
+
+<script>
+  // Sistem tanpa login — simpan nama di localStorage
+  (function() {
+    const nama = localStorage.getItem('garuNama');
+    if (!nama) {
+      // first visit — akan diminta nama di halaman pilih bahasa
+      localStorage.setItem('garuVisit', Date.now());
+    }
+  })();
+</script>
+</body>
+</html>
